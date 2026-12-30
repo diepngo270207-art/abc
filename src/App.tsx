@@ -19,6 +19,11 @@ const STORAGE_PALETTE_KEY = 'personal-portfolio-palette-v2';
 const STORAGE_COSMIC_KEY = 'personal-portfolio-cosmic-v2';
 const STORAGE_LAYOUT_KEY = 'personal-portfolio-layout-v2';
 
+const OLD_BIO_ONE =
+  'Mình yêu thích sự chỉn chu trong cách sắp xếp thông tin, những bảng màu ấm áp lấy cảm hứng từ sổ tay giấy và cảm giác khám phá những công cụ sáng tạo mới.';
+const OLD_BIO_TWO =
+  'Với mình, một portfolio đẹp không chỉ nằm ở giao diện bắt mắt, mà còn ở câu chuyện thật đằng sau từng sản phẩm, cách mình học hỏi từ sai sót và tinh thần chủ động làm mới bản thân.';
+
 function loadInitialData(): PortfolioData {
   try {
     const raw = localStorage.getItem(STORAGE_DATA_KEY);
@@ -27,6 +32,17 @@ function loadInitialData(): PortfolioData {
     return {
       ...DEFAULT_PORTFOLIO_DATA,
       ...parsed,
+      bioParagraphOne:
+        !parsed.bioParagraphOne || parsed.bioParagraphOne === OLD_BIO_ONE
+          ? DEFAULT_PORTFOLIO_DATA.bioParagraphOne
+          : parsed.bioParagraphOne,
+      bioParagraphTwo:
+        !parsed.bioParagraphTwo || parsed.bioParagraphTwo === OLD_BIO_TWO
+          ? DEFAULT_PORTFOLIO_DATA.bioParagraphTwo
+          : parsed.bioParagraphTwo,
+      profileRows: Array.isArray(parsed.profileRows)
+        ? parsed.profileRows.filter((row) => row.label !== 'Phong cách cá nhân')
+        : DEFAULT_PORTFOLIO_DATA.profileRows,
       projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_PORTFOLIO_DATA.projects,
     };
   } catch {

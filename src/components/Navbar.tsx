@@ -104,7 +104,7 @@ export function Navbar({
             onClick={() => handleLink('conclusion')}
             className={navLinkClass(activeView === 'conclusion')}
           >
-            Chiêm nghiệm
+            Tổng kết
           </button>
         </nav>
 

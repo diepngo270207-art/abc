@@ -106,9 +106,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     'Đây là góc nhỏ mình tự thiết kế để lưu giữ những dự án thực hành, ý tưởng đang ấp ủ và hành trình trưởng thành cùng công nghệ số. Mọi nội dung và màu sắc ở đây đều có thể tùy chỉnh linh hoạt để mang đậm dấu ấn cá nhân.',
   bioGreeting: 'Xin chào, mình là',
   bioParagraphOne:
-    'Mình yêu thích sự chỉn chu trong cách sắp xếp thông tin, những bảng màu ấm áp lấy cảm hứng từ sổ tay giấy và cảm giác khám phá những công cụ sáng tạo mới.',
+    'Mình là sinh viên năm 2, mình là người yêu thích khám phá, học hỏi những điều mới và luôn mong muốn phát triển bản thân thông qua các trải nghiệm trong học tập cũng như cuộc sống.',
   bioParagraphTwo:
-    'Với mình, một portfolio đẹp không chỉ nằm ở giao diện bắt mắt, mà còn ở câu chuyện thật đằng sau từng sản phẩm, cách mình học hỏi từ sai sót và tinh thần chủ động làm mới bản thân.',
+    'Mình đặc biệt quan tâm đến lĩnh vực công nghệ số, sáng tạo nội dung và ứng dụng trí tuệ nhân tạo trong học tập. Ngoài ra, mình yêu thích thiết kế, tìm hiểu những ý tưởng mới và làm việc trong môi trường có tính sáng tạo.',
   handle: '@ngodiep.atelier',
   email: 'lienhe@tenmiencuaban.com',
   noteQuote: 'Từng bước nhỏ, viết nên câu chuyện riêng.',
@@ -119,7 +119,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     { label: 'Lĩnh vực theo đuổi', value: 'Chuyên ngành của bạn' },
     { label: 'Đơn vị học tập', value: 'Trường Đại học của bạn' },
     { label: 'Niên khóa', value: '2025 — 2029' },
-    { label: 'Phong cách cá nhân', value: 'Ấm áp, mạch lạc, có chiều sâu thị giác' },
     { label: 'Bộ công cụ yêu thích', value: 'Notion, Canva, Google Workspace, AI hỗ trợ' },
     { label: 'Điều mình ưu tiên', value: 'Tính trung thực, sáng tạo & dễ tiếp cận' },
   ],

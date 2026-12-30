@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import {
   HIGHLIGHTS_LIST,
-  PALETTE_OPTIONS,
   type PageView,
   type PaletteId,
   type PortfolioData,
@@ -53,8 +52,6 @@ export function IntroView({
     setHeroTilt({ rx: 0, ry: 0 });
   };
 
-  const projectCountLabel = String(data.projects.length).padStart(2, '0');
-
   return (
     <div id="top">
       {/* HERO: Asymmetric Celestial Scrapbook Editorial Layout */}
@@ -72,7 +69,7 @@ export function IntroView({
               </div>
 
               <h1
-                className="mt-3.5 font-display text-[clamp(2.2rem,3.9vw,3.45rem)] font-semibold leading-[1.09] tracking-tight text-[var(--ink-on-dark)]"
+                className="mt-3.5 font-display text-[50.2px] font-semibold leading-[1.09] tracking-tight text-[var(--ink-on-dark)]"
                 style={{ textWrap: 'balance' }}
               >
                 {data.heroHeadline}
@@ -100,14 +97,6 @@ export function IntroView({
                 >
                   <span>Khám phá dự án</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onOpenCustomize}
-                  className="inline-flex items-center rounded-[4px] border border-[var(--border-on-dark)] bg-transparent px-5 py-2.5 text-sm font-medium text-[var(--ink-on-dark)] transition-colors duration-200 hover:bg-white/10"
-                >
-                  Biến thành của riêng bạn
                 </button>
               </div>
             </div>
@@ -159,82 +148,25 @@ export function IntroView({
               </div>
             </div>
           </div>
-
-          {/* Full-width summary strip below split hero */}
-          <div className="mt-9 grid grid-cols-1 gap-5 border-t border-[var(--border-on-dark)] pt-6 sm:grid-cols-3">
-            <div>
-              <p className="text-xs text-[var(--ink-on-dark-muted)]">Kho dự án</p>
-              <p className="mt-0.5 font-display text-xl font-semibold tabular-nums text-[var(--ink-on-dark)] sm:text-2xl">
-                {projectCountLabel} Sản phẩm
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[var(--ink-on-dark-muted)]">Bảng màu linh hoạt</p>
-              <p className="mt-0.5 font-display text-xl font-semibold tabular-nums text-[var(--ink-on-dark)] sm:text-2xl">
-                04 Sắc thái
-              </p>
-            </div>
-            <div>
-              <p className="text-xs text-[var(--ink-on-dark-muted)]">Chế độ xem dự án</p>
-              <p className="mt-0.5 font-display text-xl font-semibold text-[var(--ink-on-dark)] sm:text-2xl">
-                Lưới & Sổ tay
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* FLEXIBLE PALETTE & COSMIC TOGGLE STRIP */}
+      {/* COSMIC TOGGLE STRIP */}
       <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-paper)] px-5 py-3.5 sm:px-10 no-print">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-secondary)]">
-            <span className="font-medium text-[var(--ink-primary)]">Phong cách linh hoạt</span>
-            <span aria-hidden="true">·</span>
-            <span>Đổi nhanh bảng màu & hiệu ứng không gian theo gu của bạn</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Chọn bảng màu portfolio">
-            {PALETTE_OPTIONS.map((opt) => {
-              const active = palette === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onPaletteChange(opt.id)}
-                  className={`inline-flex items-center gap-2 rounded-[4px] border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                    active
-                      ? 'border-[var(--ink-primary)] bg-[var(--bg-card)] text-[var(--ink-primary)]'
-                      : 'border-[var(--border-hairline)] bg-transparent text-[var(--ink-secondary)] hover:border-[var(--ink-primary)]/45 hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <span className="flex items-center -space-x-1" aria-hidden="true">
-                    {opt.swatches.slice(0, 3).map((hex) => (
-                      <span
-                        key={hex}
-                        className="inline-block h-2.5 w-2.5 rounded-full border border-white/70"
-                        style={{ backgroundColor: hex }}
-                      />
-                    ))}
-                  </span>
-                  <span>{opt.name}</span>
-                </button>
-              );
-            })}
-
-            <button
-              type="button"
-              onClick={onToggleCosmic}
-              aria-pressed={cosmicEnabled}
-              className={`inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                cosmicEnabled
-                  ? 'border-[var(--accent-gold)] bg-[var(--bg-dark)] text-[var(--ink-on-dark)]'
-                  : 'border-[var(--border-hairline)] bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{cosmicEnabled ? 'Bụi sao: Bật' : 'Bụi sao: Tắt'}</span>
-            </button>
-          </div>
+        <div className="mx-auto flex max-w-[1440px] items-center justify-end">
+          <button
+            type="button"
+            onClick={onToggleCosmic}
+            aria-pressed={cosmicEnabled}
+            className={`inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+              cosmicEnabled
+                ? 'border-[var(--accent-gold)] bg-[var(--bg-dark)] text-[var(--ink-on-dark)]'
+                : 'border-[var(--border-hairline)] bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>{cosmicEnabled ? 'Bụi sao: Bật' : 'Bụi sao: Tắt'}</span>
+          </button>
         </div>
       </div>
 
@@ -246,22 +178,13 @@ export function IntroView({
             <div className="paper-sheet relative mx-auto max-w-2xl rounded-[6px] border border-[var(--border-hairline)] p-7 sm:p-9">
               <WashiTape className="absolute -top-3.5 left-8 h-7 w-28 -rotate-[1.5deg]" />
 
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium tracking-[0.1em] text-[var(--ink-muted)]">
-                    Hồ sơ cá nhân
-                  </p>
-                  <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
-                    Đôi nét về {data.signatureShort}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={onOpenCustomize}
-                  className="text-xs font-medium text-[var(--accent-gold)] underline-offset-4 transition-colors hover:underline"
-                >
-                  Chỉnh sửa thông tin
-                </button>
+              <div>
+                <p className="text-xs font-medium tracking-[0.1em] text-[var(--ink-muted)]">
+                  Hồ sơ cá nhân
+                </p>
+                <h2 className="mt-1 font-display text-2xl font-semibold text-[var(--ink-primary)] sm:text-3xl">
+                  Đôi nét về {data.signatureShort}
+                </h2>
               </div>
 
               <dl className="mt-7 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
