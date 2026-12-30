@@ -1,0 +1,6 @@
+{
+  "name": "Digital Portfolio — Sáng Tạo & Học Thuật",
+  "description": "Portfolio cá nhân phong cách scrapbook biên tập ấm áp với bảng màu Espresso, Kem bơ và Xanh xô thơm, tổng hợp hành trình học tập, 6 dự án thực hành và tổng kết.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
