@@ -212,7 +212,7 @@ export function PortraitFrame({
           src={avatarDataUrl}
           alt={`Chân dung của ${name}`}
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-[50%_38%] transition-transform duration-300 group-hover:scale-[1.03]"
         />
       ) : (
         <div className="relative flex h-full w-full flex-col items-center justify-between p-4 grid-surface-sage">

@@ -32,6 +32,15 @@ function loadInitialData(): PortfolioData {
     return {
       ...DEFAULT_PORTFOLIO_DATA,
       ...parsed,
+      avatarDataUrl: parsed.avatarDataUrl || DEFAULT_PORTFOLIO_DATA.avatarDataUrl,
+      major:
+        !parsed.major || parsed.major === 'Chuyên ngành của bạn'
+          ? DEFAULT_PORTFOLIO_DATA.major
+          : parsed.major,
+      school:
+        !parsed.school || parsed.school === 'Trường Đại học của bạn'
+          ? DEFAULT_PORTFOLIO_DATA.school
+          : parsed.school,
       bioParagraphOne:
         !parsed.bioParagraphOne || parsed.bioParagraphOne === OLD_BIO_ONE
           ? DEFAULT_PORTFOLIO_DATA.bioParagraphOne
@@ -41,7 +50,17 @@ function loadInitialData(): PortfolioData {
           ? DEFAULT_PORTFOLIO_DATA.bioParagraphTwo
           : parsed.bioParagraphTwo,
       profileRows: Array.isArray(parsed.profileRows)
-        ? parsed.profileRows.filter((row) => row.label !== 'Phong cách cá nhân')
+        ? parsed.profileRows
+            .filter((row) => row.label !== 'Phong cách cá nhân')
+            .map((row) => {
+              if (row.label === 'Lĩnh vực theo đuổi' && row.value === 'Chuyên ngành của bạn') {
+                return { ...row, value: DEFAULT_PORTFOLIO_DATA.major };
+              }
+              if (row.label === 'Đơn vị học tập' && row.value === 'Trường Đại học của bạn') {
+                return { ...row, value: DEFAULT_PORTFOLIO_DATA.school };
+              }
+              return row;
+            })
         : DEFAULT_PORTFOLIO_DATA.profileRows,
       projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_PORTFOLIO_DATA.projects,
     };
